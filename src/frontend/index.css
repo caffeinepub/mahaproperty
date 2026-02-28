@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom Font Faces ──────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Brand Colors — Navy + Gold palette */
+    --background: 0.985 0 0;
+    --foreground: 0.18 0.04 262;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 262;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 262;
+
+    /* Deep Navy as primary */
+    --primary: 0.28 0.09 264;
+    --primary-foreground: 0.98 0 0;
+
+    /* Muted section bg */
+    --secondary: 0.96 0.005 264;
+    --secondary-foreground: 0.28 0.09 264;
+
+    --muted: 0.955 0.005 264;
+    --muted-foreground: 0.5 0.03 264;
+
+    /* Gold as accent */
+    --accent: 0.76 0.12 72;
+    --accent-foreground: 0.18 0.04 262;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.9 0.005 264;
+    --input: 0.9 0.005 264;
+    --ring: 0.76 0.12 72;
+
+    /* status colors */
+    --success: 0.62 0.18 142;
+    --warning: 0.75 0.15 65;
+    --danger: 0.577 0.245 27;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.28 0.09 264;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.76 0.12 72;
+    --sidebar-primary-foreground: 0.18 0.04 262;
+    --sidebar-accent: 0.35 0.07 264;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 0.4 0.06 264;
+    --sidebar-ring: 0.76 0.12 72;
+
+    /* Custom brand tokens */
+    --navy: 0.235 0.075 264;
+    --navy-dark: 0.18 0.08 264;
+    --navy-light: 0.35 0.07 264;
+    --gold: 0.76 0.12 72;
+    --gold-dark: 0.68 0.14 70;
+    --gold-light: 0.85 0.1 72;
+    --section-bg: 0.965 0.005 264;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────────── */
+@layer utilities {
+  .bg-navy {
+    background-color: oklch(var(--navy));
+  }
+  .bg-navy-dark {
+    background-color: oklch(var(--navy-dark));
+  }
+  .bg-navy-light {
+    background-color: oklch(var(--navy-light));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .bg-gold-dark {
+    background-color: oklch(var(--gold-dark));
+  }
+  .bg-section {
+    background-color: oklch(var(--section-bg));
+  }
+  .text-navy {
+    color: oklch(var(--navy));
+  }
+  .text-navy-dark {
+    color: oklch(var(--navy-dark));
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .text-gold-dark {
+    color: oklch(var(--gold-dark));
+  }
+  .border-navy {
+    border-color: oklch(var(--navy));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .ring-gold {
+    --tw-ring-color: oklch(var(--gold));
+  }
+}
+
+/* ─── Property Card Hover ────────────────────────────────────────────────── */
+.property-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 43, 91, 0.12);
+}
+
+/* ─── Hero overlay gradient ──────────────────────────────────────────────── */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--navy-dark) / 0.85) 0%,
+    oklch(var(--navy) / 0.65) 60%,
+    oklch(0.28 0.08 264 / 0.4) 100%
+  );
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--section-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--navy-light));
+  border-radius: 3px;
+}
+
+/* ─── Smooth scroll ──────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid oklch(var(--gold));
+  outline-offset: 2px;
+}
+
+/* ─── Image gallery transitions ──────────────────────────────────────────── */
+.gallery-img {
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Admin table ────────────────────────────────────────────────────────── */
+.admin-row:hover {
+  background-color: oklch(var(--section-bg));
+}
